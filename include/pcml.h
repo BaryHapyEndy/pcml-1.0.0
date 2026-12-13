@@ -1,7 +1,7 @@
 // include/pcml.h -- pcml: Predictive Coding Model Library 对外统一入口（门面）
 //
 // pcml 是从 pc-studio 的运算层提炼出的独立张量图引擎（2026-12-11 提炼，
-// 项目版本 0.1.0，API 契约版本 4）。定位与 pc-studio 的绑定关系：
+// 项目版本 0.2.0，API 契约版本 4）。定位与 pc-studio 的绑定关系：
 //   * 只做"算什么"：构图 / 校验 / 内存规划 / 绑定 / 执行 + kernel 与 backend；
 //   * 不关心"从哪来"：前端图编辑器、研究侧导出链留在 pc-studio。
 //
@@ -25,7 +25,7 @@
 #pragma once
 
 #define PCML_VERSION_MAJOR 0
-#define PCML_VERSION_MINOR 1
+#define PCML_VERSION_MINOR 2
 #define PCML_VERSION_PATCH 0
 
 // 引擎 API 契约版本（对应 pc-studio 时期的 PC_STUDIO_API）。导出的 C++ 代码用

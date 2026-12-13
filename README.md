@@ -79,7 +79,7 @@ pcml 以子项目形式位于 `pc-studio/pcml/`：pc-studio 通过 `add_subdirec
 
 ## 版本与 API
 
-- 项目版本：`0.1.0`（`PCML_VERSION_MAJOR/MINOR/PATCH`）
+- 项目版本：`0.2.0`（`PCML_VERSION_MAJOR/MINOR/PATCH`）
 - API 契约版本：`PCML_API_VERSION = 4`（对应 pc-studio 时期的 `PC_STUDIO_API`：
   1 = 旧演示引擎；2 = batch；3 = reserve/alloc/bind；4 = 新算子 + kernel 变体/backend）
 

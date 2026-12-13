@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.16)
-project(pcml VERSION 0.1.0 LANGUAGES CXX)
+project(pcml VERSION 0.2.0 LANGUAGES CXX)
 
 # ---------------------------------------------------------------------------
 # 基本设置
@@ -17,6 +17,12 @@ option(PCML_USE_BLAS "用 cblas 做矩阵乘（关掉则退回朴素三重循环
 option(PCML_BUILD_EXAMPLES "构建 examples/" ON)
 option(PCML_BUILD_TESTS "构建 tests/" ON)
 option(PCML_INSTALL "生成 install 目标（头文件 / 库 / CMake package / pkg-config）" ON)
+option(PCML_BUILD_CABI "构建 C ABI 共享库（Python ctypes 用；不新增 ctest）" ON)
+
+# C ABI 是共享库、链静态库，非 macOS 平台要求 PIC。
+if(PCML_BUILD_CABI)
+    set(CMAKE_POSITION_INDEPENDENT_CODE ON)
+endif()
 
 include(GNUInstallDirs)
 
@@ -84,6 +90,20 @@ if(PCML_BLAS)
 endif()
 
 # ---------------------------------------------------------------------------
+# C ABI（F1：Python ctypes 经此调用 pcml；不属于 26 算子语义，不注册测试）
+# ---------------------------------------------------------------------------
+if(PCML_BUILD_CABI)
+    add_library(pcml-c SHARED src/pcml-c.cpp)
+    target_link_libraries(pcml-c PRIVATE pcml)
+    target_include_directories(pcml-c PUBLIC
+        $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+        $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>)
+    set_target_properties(pcml-c PROPERTIES
+        OUTPUT_NAME pcml-c
+        C_VISIBILITY_PRESET default)
+endif()
+
+# ---------------------------------------------------------------------------
 # 示例
 # ---------------------------------------------------------------------------
 if(PCML_BUILD_EXAMPLES)
@@ -109,8 +129,14 @@ endif()
 # 安装 / 包配置
 # ---------------------------------------------------------------------------
 if(PCML_INSTALL)
-    install(TARGETS pcml EXPORT pcmlTargets
-            ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR})
+    set(PCML_INSTALL_TARGETS pcml)
+    if(PCML_BUILD_CABI)
+        list(APPEND PCML_INSTALL_TARGETS pcml-c)
+    endif()
+    install(TARGETS ${PCML_INSTALL_TARGETS} EXPORT pcmlTargets
+            ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}
+            LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
+            RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
     # pcml-single.h 是源码树内的单 TU 入口（include ../src/*.cpp），不进安装包。
     install(DIRECTORY include/ DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}
             FILES_MATCHING PATTERN "*.h"
