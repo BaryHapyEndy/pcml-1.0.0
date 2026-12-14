@@ -57,7 +57,7 @@ def main() -> int:
             return 1
         print("PASS: 重复 run 逐位一致")
 
-    # --- 2b. 13 op 正向 smoke（同一组 1×2×3 / 3×2 数据，逐 op 跑一遍） ---
+    # --- 2b. 13 op 正向 smoke（12 图算子 + recip；同一组 1×2×3 / 3×2 数据） ---
     def check_op(label, graph, expect, tol=1e-6):
         with Program() as p:
             read_t, fills = graph(p)
@@ -106,6 +106,11 @@ def main() -> int:
         p.mulc(0.5, a, d)
         return d, [(a, [1, 2, 3, 4, 5, 6])]
 
+    def g_recip(p):
+        a = p.state("a", 1, 2, 3); d = p.temp("d", 1, 2, 3)
+        p.recip(a, d)
+        return d, [(a, [1, 2, 4, 0.5, 5, 1])]
+
     def g_sum_rows(p):
         a = p.state("a", 1, 2, 3); d = p.temp("d", 1, 1, 3)
         p.sum_rows(a, d)
@@ -142,6 +147,7 @@ def main() -> int:
     ok &= check_op("sub", g_sub, [9.0, 18.0, 27.0, 36.0, 45.0, 54.0])
     ok &= check_op("mul", g_mul, [10.0, 40.0, 90.0, 160.0, 250.0, 360.0])
     ok &= check_op("mulc", g_mulc, [0.5, 1.0, 1.5, 2.0, 2.5, 3.0])
+    ok &= check_op("recip", g_recip, [1.0, 0.5, 0.25, 2.0, 0.2, 1.0])
     ok &= check_op("sum_rows", g_sum_rows, [5.0, 7.0, 9.0])
     ok &= check_op("sum_rows(acc)", g_sum_rows_acc, [6.0, 8.0, 10.0])
     ok &= check_op("axpy(等 batch)", g_axpy, [3.0, 5.0, 7.0, 9.0, 11.0, 13.0])

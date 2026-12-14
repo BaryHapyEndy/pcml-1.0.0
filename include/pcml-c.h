@@ -16,7 +16,8 @@
 extern "C" {
 #endif
 
-#define PCML_C_API_VERSION 1
+/* v2（0.3.0，纯追加）：在 v1 的 12 个图算子上加 pcml_recip。 */
+#define PCML_C_API_VERSION 2
 
 typedef struct pcml_program pcml_program;
 
@@ -60,6 +61,7 @@ int pcml_sub(pcml_program* p, pcml_tensor a, pcml_tensor b, pcml_tensor d, int32
 int pcml_mul(pcml_program* p, pcml_tensor a, pcml_tensor b, pcml_tensor d, int32_t phase);
 int pcml_mulc(pcml_program* p, float s, pcml_tensor a, pcml_tensor d, int32_t phase);
 int pcml_tanh(pcml_program* p, pcml_tensor a, pcml_tensor d, int32_t phase);
+int pcml_recip(pcml_program* p, pcml_tensor a, pcml_tensor d, int32_t phase);
 int pcml_axpy(pcml_program* p, float s, pcml_tensor a, pcml_tensor d, int32_t phase);
 int pcml_sum_rows(pcml_program* p, pcml_tensor a, pcml_tensor d, int32_t acc, int32_t phase);
 int pcml_mm(pcml_program* p, pcml_tensor a, pcml_tensor b, pcml_tensor d, int32_t acc,

@@ -171,6 +171,7 @@ PCML_BINARY(pcml_add, p->pr.add(as_tens(a), as_tens(b), as_tens(d), int(phase)))
 PCML_BINARY(pcml_sub, p->pr.sub(as_tens(a), as_tens(b), as_tens(d), int(phase)))
 PCML_BINARY(pcml_mul, p->pr.mul(as_tens(a), as_tens(b), as_tens(d), int(phase)))
 PCML_UNARY(pcml_tanh, p->pr.tanh(as_tens(a), as_tens(d), int(phase)))
+PCML_UNARY(pcml_recip, p->pr.recip(as_tens(a), as_tens(d), int(phase)))
 
 int pcml_mulc(pcml_program* p, float s, pcml_tensor a, pcml_tensor d, int32_t phase) {
     int e = pre_op(p, "pcml_mulc", {a, d}, phase);

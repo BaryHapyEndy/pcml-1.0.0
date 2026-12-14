@@ -125,6 +125,7 @@ for _fn, _args in (
     ("pcml_mul", [ctypes.c_void_p, Tensor, Tensor, Tensor, ctypes.c_int32]),
     ("pcml_mulc", [ctypes.c_void_p, ctypes.c_float, Tensor, Tensor, ctypes.c_int32]),
     ("pcml_tanh", [ctypes.c_void_p, Tensor, Tensor, ctypes.c_int32]),
+    ("pcml_recip", [ctypes.c_void_p, Tensor, Tensor, ctypes.c_int32]),
     ("pcml_axpy", [ctypes.c_void_p, ctypes.c_float, Tensor, Tensor, ctypes.c_int32]),
     ("pcml_sum_rows", [ctypes.c_void_p, Tensor, Tensor, ctypes.c_int32, ctypes.c_int32]),
     ("pcml_mm", [ctypes.c_void_p, Tensor, Tensor, Tensor, ctypes.c_int32, ctypes.c_int32]),
@@ -248,6 +249,9 @@ class Program:
 
     def tanh(self, a: Tensor, d: Tensor, phase: int = 0) -> None:
         _check(lb.pcml_tanh(self._p, a, d, phase), "pcml_tanh")
+
+    def recip(self, a: Tensor, d: Tensor, phase: int = 0) -> None:
+        _check(lb.pcml_recip(self._p, a, d, phase), "pcml_recip")
 
     def axpy(self, s: float, a: Tensor, d: Tensor, phase: int = 0) -> None:
         _check(lb.pcml_axpy(self._p, float(s), a, d, phase), "pcml_axpy")

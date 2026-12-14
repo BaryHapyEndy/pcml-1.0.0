@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.16)
-project(pcml VERSION 0.2.0 LANGUAGES CXX)
+project(pcml VERSION 0.3.0 LANGUAGES CXX)
 
 # ---------------------------------------------------------------------------
 # 基本设置
@@ -155,7 +155,9 @@ if(PCML_INSTALL)
     write_basic_package_version_file(
         "${CMAKE_CURRENT_BINARY_DIR}/pcmlConfigVersion.cmake"
         VERSION ${PROJECT_VERSION}
-        COMPATIBILITY SameMajorVersion)
+        # 0.x 期间 minor 是兼容边界：0.3.x 不接受 0.2 的请求，避免旧客户端
+        # 被 SameMajorVersion（0.1/0.2/0.3 都同 major）静默接上。
+        COMPATIBILITY SameMinorVersion)
     install(FILES
             "${CMAKE_CURRENT_BINARY_DIR}/pcmlConfig.cmake"
             "${CMAKE_CURRENT_BINARY_DIR}/pcmlConfigVersion.cmake"
